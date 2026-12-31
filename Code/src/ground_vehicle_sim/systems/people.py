@@ -1,8 +1,8 @@
 """The people in the simulation, as a Gazebo system.
 
-Hand: pushes the vehicle at its rear bar along the line in lab.json (only while teaching).
+Hand: pushes the vehicle at its rear bar along one of the routes in lab.json (only while teaching).
 Walker: a person who walks from A to B through the room.
-Both take text commands on the Gazebo topic /people:  "push", "release", "walk x0 y0 x1 y1 speed", "home"
+Both take text commands on the Gazebo topic /people:  "push ROUTE", "release", "walk x0 y0 x1 y1 speed", "home"
 """
 import json
 import math
@@ -37,7 +37,8 @@ def spline(p, step=0.02):
 class People:
     def configure(self, entity, sdf, ecm, event_mgr):
         self.world = World(entity)
-        self.line = spline(json.load(open(LAB))['push'])
+        self.lines = {k: spline(v) for k, v in json.load(open(LAB))['routes'].items()}
+        self.line = self.lines['storeroom']
         self.todo, self.mode, self.k, self.turn = [], None, 0, 0.0
         self.walk, self.t0, self.vehicle, self.person = None, 0.0, None, None
         self.node = Node()
@@ -61,6 +62,7 @@ class People:
         while self.todo:
             w = self.todo.pop(0).split()
             if w[0] == 'push':
+                self.line = self.lines[w[1] if len(w) > 1 else 'storeroom']
                 self.mode, self.k, self.turn = 'push', 0, 0.0
             elif w[0] == 'release':
                 self.mode = None

@@ -1,0 +1,45 @@
+{
+ "scenario": "person",
+ "route": "drums",
+ "started": 5.63,
+ "arrived": true,
+ "seconds": 61.0,
+ "goal_off_cm": 2.8,
+ "goal_turn_deg": -0.4,
+ "route_off_cm": {
+  "mean": 1.0,
+  "max": 3.2
+ },
+ "smallest_gap_cm": 34.1,
+ "smallest_gap_to": "door_post_0",
+ "gap_to_new_cm": NaN,
+ "gap_to_person_cm": 13.4,
+ "touches": 0,
+ "states": [
+  [
+   0.0,
+   "LOCATING",
+   0.03
+  ],
+  [
+   0.2,
+   "REPEATING",
+   0.03
+  ],
+  [
+   23.3,
+   "WAITING",
+   3.58
+  ],
+  [
+   24.6,
+   "REPEATING",
+   3.59
+  ],
+  [
+   60.9,
+   "ARRIVED",
+   9.05
+  ]
+ ]
+}

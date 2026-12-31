@@ -1,0 +1,35 @@
+{
+ "scenario": "offset_left",
+ "route": "robot_table",
+ "started": 5.55,
+ "arrived": true,
+ "seconds": 35.6,
+ "goal_off_cm": 2.9,
+ "goal_turn_deg": 0.1,
+ "route_off_cm": {
+  "mean": 1.7,
+  "max": 10.1
+ },
+ "smallest_gap_cm": 35.6,
+ "smallest_gap_to": "tool_chest_a",
+ "gap_to_new_cm": NaN,
+ "gap_to_person_cm": null,
+ "touches": 0,
+ "states": [
+  [
+   0.0,
+   "LOCATING",
+   0.0
+  ],
+  [
+   0.2,
+   "REPEATING",
+   0.0
+  ],
+  [
+   35.6,
+   "ARRIVED",
+   4.77
+  ]
+ ]
+}

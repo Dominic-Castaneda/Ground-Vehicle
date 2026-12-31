@@ -1,0 +1,50 @@
+{
+ "scenario": "box_by_robot",
+ "route": "robot_table",
+ "started": 5.54,
+ "arrived": true,
+ "seconds": 44.3,
+ "goal_off_cm": 1.6,
+ "goal_turn_deg": 0.8,
+ "route_off_cm": {
+  "mean": 1.6,
+  "max": 4.5
+ },
+ "smallest_gap_cm": 16.3,
+ "smallest_gap_to": "box_a",
+ "gap_to_new_cm": 16.3,
+ "gap_to_person_cm": null,
+ "touches": 0,
+ "states": [
+  [
+   0.1,
+   "LOCATING",
+   0.02
+  ],
+  [
+   0.2,
+   "REPEATING",
+   0.02
+  ],
+  [
+   22.6,
+   "WAITING",
+   3.1
+  ],
+  [
+   25.6,
+   "DETOUR",
+   3.11
+  ],
+  [
+   40.9,
+   "REPEATING",
+   4.64
+  ],
+  [
+   44.3,
+   "ARRIVED",
+   4.78
+  ]
+ ]
+}

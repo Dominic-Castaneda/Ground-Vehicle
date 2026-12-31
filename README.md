@@ -6,7 +6,9 @@ A small four-wheel vehicle, simulated in ROS 2 and Gazebo. A person pushes it al
 
 ![The vehicle steering around a box it was not taught about](Media/demo.gif)
 
-Full run: [49 second video](Media/Route_Learning_Vehicle_demo.mp4), 2x speed.
+[Video](Media/Route_Learning_Vehicle_demo.mp4): three runs to three destinations at normal speed, filmed with one camera that follows the vehicle. The only cuts are between the runs. Each route was taught beforehand, which the video does not show.
+
+CAD: [STEP file](CAD/Route_Learning_Ground_Vehicle.step), opens in most CAD programs.
 
 Tools: ROS 2 Jazzy, Gazebo Harmonic, Python, RViz. CAD drawn in CadQuery.
 
@@ -18,15 +20,28 @@ Tools: ROS 2 Jazzy, Gazebo Harmonic, Python, RViz. CAD drawn in CadQuery.
 4. **Obstacles.** It looks for anything in its way that is not on the map. It slows, then stops about 40 cm away, and gives the thing 3 seconds to move. If it moves, the vehicle drives on. If it stays, the vehicle plans a way around it and joins the taught route again. If there is no way around, it waits and carries on when the way is clear.
 5. **Take over.** Any manual command ends automatic driving. If commands stop coming, it stops within half a second.
 
+## How it was built
+
+![Parts of the vehicle](Media/CAD_exploded.png)
+
+1. **CAD.** Drawn in CadQuery: two plates on standoffs, a gear motor for each wheel, battery, two boards and a 2D lidar. 259 x 186 x 158 mm. The same script writes the STEP file and the meshes for the simulator.
+2. **Simulation.** In Gazebo the vehicle has weight, wheel grip, motors with limited torque, wheel encoders, a gyro and a noisy lidar with 360 readings, 10 times a second. The lab around it has furniture, a doorway and a person who walks through.
+3. **Software.** Three ROS 2 nodes in Python: one drives the motors and counts the wheels, one draws the map and finds the vehicle on it, one records and follows the route.
+4. **Testing.** A script plays the person: it teaches a route, puts things in the way and scores each run with the simulator's true position, which the vehicle never gets.
+
 ## Results
 
-One 11.2 m route, taught once, through a doorway into a second room. Then 11 runs with different things in the way.
+![Three routes](Media/Three_destinations.png)
 
-- All 10 runs that could reach the destination did, 2.3 to 2.8 cm and at most 1.2 degrees off.
-- In the eleventh the doorway stayed shut. The vehicle stopped and waited, as it should.
+Three destinations from the same start, 4.8, 9.1 and 11.2 m away along the route. Each was taught once. Then 20 runs with different things in the way.
+
+- All 19 runs that could reach the destination did, 1.6 to 2.9 cm and at most 1.2 degrees off.
+- In the twentieth the doorway stayed shut. The vehicle stopped and waited, as it should.
 - It touched nothing in any run.
 
-Scored with the simulator's true position, which the vehicle itself never gets. Every run is in [Docs/Results.md](Docs/Results.md), with its log in [Docs/Run_logs](Docs/Run_logs).
+Every run is in [Docs/Results.md](Docs/Results.md), with its log in [Docs/Run_logs](Docs/Run_logs).
+
+The longest route with two new obstacles in the way:
 
 ![Taught route and driven route](Media/Taught_vs_driven.png)
 
@@ -68,7 +83,7 @@ The software, all in Python:
 
 ## Limits
 
-- One lab and one taught route have been tested. The floor is flat.
+- One lab and three taught routes have been tested. A new destination needs a new push. The floor is flat.
 - The lidar sees one flat slice, 15 cm above the floor. Lower things, and table tops above it, are invisible to it.
 - Motor strength, wheel grip, encoder resolution and sensor noise are typical values, not measured from a real car.
 - Moving to a real car needs wheel encoders, a lidar and a small computer as well as a motor controller.

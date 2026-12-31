@@ -3,11 +3,15 @@
 with the simulator's true position (which the vehicle itself never sees).
 
     ros2 run ground_vehicle_sim run_scenario.py teach,clear,box /tmp/ground_vehicle
+
+Without a name the destination is in the storeroom. Others: teach@drums,clear@drums  teach@robot_table,clear@robot_table
+Every destination is taught by pushing the vehicle there once; each taught route is kept in the data folder under its name.
 """
 import csv
 import json
 import math
 import os
+import shutil
 import sys
 
 import numpy as np
@@ -37,9 +41,13 @@ SCENARIOS = {
     'sudden_box': dict(place=(0, .04, -4), things=[('box_a', None, .75, 5, 1.4)]),
     'door_shut': dict(things=[('barrier', 5.0, 1.6, 90, 0)], clear_after=15.0),
     'door_stays_shut': dict(things=[('barrier', 5.0, 1.6, 90, 0)], clear_after=None),
+    # on the other routes
+    'box_by_robot': dict(place=(.02, .03, -3), things=[('box_a', 1.95, 1.80, 10, 0)]),
+    'box_by_shelves': dict(place=(-.03, .02, 4), things=[('box_b', 6.40, 1.66, 15, 0)]),
     # not scored: a bit of everything, for the video
     'showcase': dict(things=[('box_a', 2.55, 4.60, 10, 0), ('tote', 6.98, 3.15, 80, 0)], walk=[(3.4, 4.6, 3.1, 1.2, 4.5, .45)]),
 }
+FILES = ('route.yaml', 'route_map.npz', 'taught_truth.csv')
 L, W = 0.13, 0.093
 
 
@@ -116,14 +124,26 @@ class Runner(Node):
         self.wait(lambda: self.now() > 0 and self.true is not None and self.count_subscribers('people') > 0, 1e9)
         self.pause(3.0)
 
+    # ---------------------------------------------------------------- the destinations
+    def go_to(self, route, load):
+        """Put the green mark at the destination, and hand the vehicle the route it was taught for it."""
+        self.put('goal_pad', *self.lab['routes'][route][-1])
+        if load:
+            for f in FILES:
+                shutil.copy(f'{self.data}/{route}_{f}', f'{self.data}/{f}')
+
     # ---------------------------------------------------------------- teaching
-    def teach(self):
+    def teach(self, route='storeroom'):
+        self.go_to(route, False)
+        for f in FILES[:2]:
+            if os.path.exists(f'{self.data}/{f}'):
+                os.remove(f'{self.data}/{f}')
         self.put('ground_vehicle', *self.lab['start'][:2], self.lab['start'][2], 0.003)
         self.pause(1.5)
         self.call('start_teaching')
         self.pause(1.0)
         self.pushed, line, t0 = False, [self.true], self.now()
-        self.people.publish(String(data='push'))
+        self.people.publish(String(data='push ' + route))
         while not self.pushed and self.now() - t0 < 180:
             self.pause(0.05)
             line.append(self.true)
@@ -132,13 +152,18 @@ class Runner(Node):
         line.append(self.true)
         ok = self.pushed and self.call('mark_destination')
         np.savetxt(self.data + '/taught_truth.csv', line, delimiter=',', header='x,y,heading', fmt='%.4f')
+        ok = ok and self.wait(lambda: os.path.exists(f'{self.data}/route_map.npz'), 10)
+        self.pause(0.5)                                      # the vehicle is still writing its map
+        for f in FILES if ok else ():
+            shutil.copy(f'{self.data}/{f}', f'{self.data}/{route}_{f}')
         a = np.array(line)
-        print(json.dumps(dict(scenario='teach', ok=ok, seconds=round(self.now() - t0, 1),
+        print(json.dumps(dict(scenario='teach', route=route, ok=ok, seconds=round(self.now() - t0, 1),
                               length_m=round(float(np.hypot(*np.diff(a[:, :2], axis=0).T).sum()), 2), end=[round(v, 3) for v in self.true])), flush=True)
 
     # ---------------------------------------------------------------- one scored run
-    def run(self, name):
+    def run(self, name, route='storeroom'):
         sc = SCENARIOS[name]
+        self.go_to(route, True)
         taught = np.loadtxt(self.data + '/taught_truth.csv', delimiter=',')
         cum = np.r_[0, np.cumsum(np.hypot(*np.diff(taught[:, :2], axis=0).T))]
         dx, dy, dyaw = sc.get('place', (0, 0, 0))
@@ -208,12 +233,13 @@ class Runner(Node):
             last = r[0] if r[7] in ('DETOUR', 'WAITING', 'BLOCKED', 'LOCATING') else last
             if r[7] == 'REPEATING' and r[0] - last > 1.5:
                 on_line.append(r[8])
-        res = dict(scenario=name, arrived=self.state in ('ARRIVED',) or any(x[1] == 'ARRIVED' for x in states), seconds=round(rows[-1][0], 1),
+        res = dict(scenario=name, route=route, started=round(t0, 2), arrived=self.state in ('ARRIVED',) or any(x[1] == 'ARRIVED' for x in states), seconds=round(rows[-1][0], 1),
                    goal_off_cm=round(100 * math.hypot(p[0] - goal[0], p[1] - goal[1]), 1), goal_turn_deg=round(math.degrees(turn), 1),
                    route_off_cm=dict(mean=round(100 * float(np.mean(on_line)), 1), max=round(100 * float(np.max(on_line)), 1)) if on_line else None,
                    smallest_gap_cm=round(100 * min(r[9] for r in rows), 1), smallest_gap_to=min(rows, key=lambda r: r[9])[10],
                    gap_to_new_cm=round(100 * min([r[9] for r in rows if r[10] in self.lab['movable']], default=float('nan')), 1),
                    gap_to_person_cm=None if walked > 1e8 else round(100 * walked, 1), touches=self.bumps, states=states)
+        name += '' if route == 'storeroom' else '_' + route
         with open(f'{self.data}/{name}.csv', 'w', newline='') as f:
             csv.writer(f).writerows([['t', 'x', 'y', 'heading', 'est_x', 'est_y', 'est_heading', 'state', 'off_route', 'gap', 'nearest']] + rows)
         json.dump(res, open(f'{self.data}/{name}.json', 'w'), indent=1)
@@ -227,10 +253,13 @@ def main():
     n = Runner(args[1] if len(args) > 1 else '/tmp/ground_vehicle')
     n.ready()
     todo = args[0].split(',') if args else ['teach', 'clear']
-    if not os.path.exists(n.data + '/route.yaml') and todo[0] != 'teach':
-        todo.insert(0, 'teach')
-    for name in todo:
-        n.teach() if name == 'teach' else n.run(name)
+    for item in todo:
+        name, _, route = item.partition('@')
+        route = route or 'storeroom'
+        if name == 'teach' or not os.path.exists(f'{n.data}/{route}_route.yaml'):
+            n.teach(route)
+        if name != 'teach':
+            n.run(name, route)
 
 
 if __name__ == '__main__':

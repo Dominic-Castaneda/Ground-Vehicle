@@ -248,9 +248,12 @@ sdf = f"""<?xml version="1.0"?>
 """
 os.makedirs(f"{PKG}/worlds", exist_ok=True)
 open(f"{PKG}/worlds/lab.sdf", "w").write(sdf)
-json.dump(dict(size=[9, 6], start=START, goal=GOAL, prints=prints,
-    movable=dict(box_a=[.38, .30], box_b=[.30, .30], tote=[.46, .32], barrier=[1.0, .10], person=[.35, .30]),
-    # the way the person walks while pushing the vehicle (a hand-drawn line, only the teaching run uses it)
-    push=[[.75, 4.75], [1.5, 4.74], [2.5, 4.62], [3.4, 4.45], [3.95, 3.95], [4.05, 3.2], [4.02, 2.35], [4.35, 1.75],
-          [5.0, 1.58], [5.75, 1.62], [6.5, 1.85], [6.95, 2.5], [6.98, 3.4], [7.10, 4.15], [7.55, 4.75]]),
+# the way the person walks while pushing the vehicle (hand-drawn lines, only the teaching runs use them)
+TO_DOOR = [[.75, 4.75], [1.5, 4.74], [2.5, 4.62], [3.4, 4.45], [3.95, 3.95], [4.05, 3.2], [4.02, 2.35], [4.35, 1.75], [5.0, 1.58], [5.75, 1.62]]
+ROUTES = dict(
+    storeroom=TO_DOOR+[[6.5, 1.85], [6.95, 2.5], [6.98, 3.4], [7.10, 4.15], [7.55, 4.75]],
+    drums=TO_DOOR+[[6.5, 1.68], [7.1, 1.62], [7.6, 1.50]],
+    robot_table=[[.75, 4.75], [1.08, 4.63], [1.2, 4.2], [1.07, 3.5], [1.04, 2.6], [1.2, 2.05], [1.7, 1.82], [2.3, 1.80], [2.9, 1.80]])
+json.dump(dict(size=[9, 6], start=START, prints=prints, routes=ROUTES,
+    movable=dict(box_a=[.38, .30], box_b=[.30, .30], tote=[.46, .32], barrier=[1.0, .10], person=[.35, .30])),
     open(f"{PKG}/worlds/lab.json", "w"), indent=1)

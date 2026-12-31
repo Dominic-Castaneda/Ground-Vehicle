@@ -4,7 +4,7 @@ import json, sys
 NAME = dict(clear="Clear route", offset_left="Put down 9 cm and 8 degrees off", offset_right="Put down 10 cm and 9 degrees off the other way",
     box="Box on the route in the lab", tote_storeroom="Tote on the route in the storeroom", two_boxes="A box in each room", person="Person walks across",
     person_and_box="Person walks across, then a box", sudden_box="Box put down right in front of it", door_shut="Doorway shut for 15 s, then opened",
-    door_stays_shut="Doorway stays shut")
+    door_stays_shut="Doorway stays shut", box_by_robot="Box on the route, just before the destination", box_by_shelves="Box on the route in the storeroom")
 R = [json.load(open(f)) for f in sys.argv[1:]]
 print("| Run | Reached the destination | Off the destination | Off the route, mean / most | Nearest it came to the new thing | Touches | Time |\n|---|---|---|---|---|---|---|")
 for r in R:

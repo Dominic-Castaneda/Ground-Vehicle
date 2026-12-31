@@ -1,0 +1,35 @@
+{
+ "scenario": "clear",
+ "route": "drums",
+ "started": 5.59,
+ "arrived": true,
+ "seconds": 58.8,
+ "goal_off_cm": 2.9,
+ "goal_turn_deg": -0.7,
+ "route_off_cm": {
+  "mean": 1.0,
+  "max": 3.2
+ },
+ "smallest_gap_cm": 34.1,
+ "smallest_gap_to": "door_post_0",
+ "gap_to_new_cm": NaN,
+ "gap_to_person_cm": null,
+ "touches": 0,
+ "states": [
+  [
+   0.0,
+   "LOCATING",
+   0.0
+  ],
+  [
+   0.2,
+   "REPEATING",
+   0.0
+  ],
+  [
+   58.8,
+   "ARRIVED",
+   9.05
+  ]
+ ]
+}

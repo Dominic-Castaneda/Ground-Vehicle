@@ -18,10 +18,12 @@ Needs Linux; Windows 11 can run it with `wsl --install -d Ubuntu-24.04`. About 1
 
    Other runs: `clear`, `offset_left`, `offset_right`, `tote_storeroom`, `two_boxes`, `person`, `person_and_box`, `sudden_box`, `door_shut`, `door_stays_shut`. Logs land in `/tmp/ground_vehicle`.
 
+   Other destinations have their own name after an `@`, and are taught the same way: `scenario:=teach@drums,clear@drums` or `scenario:=teach@robot_table,box_by_robot@robot_table`. The routes are listed in `make_world.py`; add one there to put the destination somewhere else.
+
 By hand, with the lab running and no `demo`:
 
     ros2 service call /start_teaching std_srvs/srv/Trigger
-    ros2 topic pub --once /people std_msgs/msg/String "{data: push}"
+    ros2 topic pub --once /people std_msgs/msg/String "{data: push storeroom}"
     ros2 service call /mark_destination std_srvs/srv/Trigger
     ros2 service call /start_repeat std_srvs/srv/Trigger
     ros2 service call /stop std_srvs/srv/Trigger
