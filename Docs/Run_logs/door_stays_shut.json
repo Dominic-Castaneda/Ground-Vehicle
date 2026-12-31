@@ -1,0 +1,38 @@
+{
+ "scenario": "door_stays_shut",
+ "arrived": false,
+ "seconds": 72.1,
+ "goal_off_cm": 436.7,
+ "goal_turn_deg": -75.5,
+ "route_off_cm": {
+  "mean": 1.2,
+  "max": 3.8
+ },
+ "smallest_gap_cm": 35.7,
+ "smallest_gap_to": "barrier",
+ "gap_to_new_cm": 35.7,
+ "gap_to_person_cm": null,
+ "touches": 0,
+ "states": [
+  [
+   0.0,
+   "LOCATING",
+   0.0
+  ],
+  [
+   0.2,
+   "REPEATING",
+   0.0
+  ],
+  [
+   39.0,
+   "WAITING",
+   5.87
+  ],
+  [
+   42.1,
+   "BLOCKED",
+   5.87
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+# Settings for the Route-Learning Ground Vehicle
+base_driver:
+  ros__parameters:
+    wheel_radius: 0.0325
+    track_width: 0.160          # between the wheel centres
+    turn_slip: 1.55             # skid steering: wheels must run this much faster than geometry says in a turn
+    ticks_per_turn: 960         # wheel encoders (assumed)
+    max_speed: 0.20             # m/s
+    max_turn: 1.6               # rad/s
+    stall_torque: 0.078         # N m per gear motor at full battery
+    free_speed: 21.0            # rad/s
+    command_timeout: 0.5        # s without a command, then stop
+localizer:
+  ros__parameters:
+    cell: 0.03
+    map_size: 24.0
+    lost_below: 0.35            # share of lidar points that must land on the map
+route_node:
+  ros__parameters:
+    speed: 0.20
+    slow_at: 0.90               # m of free path ahead: start slowing down
+    stop_at: 0.40               # m of free path ahead: stop
+    wait_before_detour: 3.0     # s an obstacle gets to move out of the way
+    lookahead: 0.24
+    goal_tolerance: 0.02

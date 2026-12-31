@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ground_vehicle_sim</name>
+  <version>1.0.0</version>
+  <description>Gazebo lab, people, test runs and pictures for the Route-Learning Ground Vehicle.</description>
+  <maintainer email="maintainer@example.com">Dominic Castaneda</maintainer>
+  <license>All rights reserved</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ground_vehicle_description</exec_depend>
+  <exec_depend>ground_vehicle_route</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

@@ -1,0 +1,33 @@
+{
+ "scenario": "offset_right",
+ "arrived": true,
+ "seconds": 74.8,
+ "goal_off_cm": 2.6,
+ "goal_turn_deg": -0.4,
+ "route_off_cm": {
+  "mean": 1.2,
+  "max": 9.4
+ },
+ "smallest_gap_cm": 34.2,
+ "smallest_gap_to": "door_post_0",
+ "gap_to_new_cm": NaN,
+ "gap_to_person_cm": null,
+ "touches": 0,
+ "states": [
+  [
+   0.0,
+   "LOCATING",
+   0.06
+  ],
+  [
+   0.2,
+   "REPEATING",
+   0.06
+  ],
+  [
+   74.8,
+   "ARRIVED",
+   11.2
+  ]
+ ]
+}

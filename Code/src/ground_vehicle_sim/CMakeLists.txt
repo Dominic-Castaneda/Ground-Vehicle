@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(ground_vehicle_sim)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY worlds materials launch config rviz systems DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/run_scenario.py scripts/check_takeover.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

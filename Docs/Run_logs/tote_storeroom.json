@@ -1,0 +1,48 @@
+{
+ "scenario": "tote_storeroom",
+ "arrived": true,
+ "seconds": 85.7,
+ "goal_off_cm": 2.5,
+ "goal_turn_deg": -0.6,
+ "route_off_cm": {
+  "mean": 0.8,
+  "max": 3.3
+ },
+ "smallest_gap_cm": 13.7,
+ "smallest_gap_to": "tote",
+ "gap_to_new_cm": 13.7,
+ "gap_to_person_cm": null,
+ "touches": 0,
+ "states": [
+  [
+   0.1,
+   "LOCATING",
+   0.0
+  ],
+  [
+   0.2,
+   "REPEATING",
+   0.0
+  ],
+  [
+   57.5,
+   "WAITING",
+   8.66
+  ],
+  [
+   60.6,
+   "DETOUR",
+   8.66
+  ],
+  [
+   78.7,
+   "REPEATING",
+   10.4
+  ],
+  [
+   85.7,
+   "ARRIVED",
+   11.2
+  ]
+ ]
+}

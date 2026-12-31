@@ -1,0 +1,48 @@
+{
+ "scenario": "sudden_box",
+ "arrived": true,
+ "seconds": 83.3,
+ "goal_off_cm": 2.6,
+ "goal_turn_deg": -0.8,
+ "route_off_cm": {
+  "mean": 0.9,
+  "max": 3.7
+ },
+ "smallest_gap_cm": 24.8,
+ "smallest_gap_to": "box_a",
+ "gap_to_new_cm": 24.8,
+ "gap_to_person_cm": null,
+ "touches": 0,
+ "states": [
+  [
+   0.0,
+   "LOCATING",
+   0.0
+  ],
+  [
+   0.2,
+   "REPEATING",
+   0.0
+  ],
+  [
+   8.7,
+   "WAITING",
+   1.43
+  ],
+  [
+   11.8,
+   "DETOUR",
+   1.44
+  ],
+  [
+   29.6,
+   "REPEATING",
+   3.25
+  ],
+  [
+   83.3,
+   "ARRIVED",
+   11.2
+  ]
+ ]
+}
